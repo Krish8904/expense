@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense Tracker</title>
+
+  <!-- Chart.js for pie chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>💸 Expense Tracker</h1>
+      <p class="subtitle">Track income & expenses — data saved locally in your browser</p>
+    </header>
+
+    <section class="top grid">
+      <!-- Form -->
+      <form id="txnForm" class="card form">
+        <h2>Add / Edit Transaction</h2>
+
+        <div class="row">
+          <label>
+            Date
+            <input id="date" type="date" />
+          </label>
+
+          <label>
+            Type
+            <select id="type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Description
+          <input id="description" type="text" placeholder="e.g., Grocery, Salary" />
+        </label>
+
+        <label>
+          Category
+          <select id="category">
+            <option value="">-- Select category --</option>
+            <optgroup label="Expenses">
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Rent</option>
+              <option>Utilities</option>
+              <option>Entertainment</option>
+              <option>Health</option>
+              <option>Education</option>
+              <option>Other</option>
+            </optgroup>
+            <optgroup label="Income">
+              <option>Salary</option>
+              <option>Business</option>
+              <option>Investment</option>
+              <option>OtherIncome</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <label>
+          Amount (₹)
+          <input id="amount" type="number" step="0.01" placeholder="0.00" />
+        </label>
+
+        <div class="form-actions">
+          <button id="saveBtn" class="btn primary" type="submit">Add</button>
+          <button id="resetBtn" type="button" class="btn muted">Reset</button>
+        </div>
+
+        <p id="error" class="error"></p>
+      </form>
+
+      <!-- Summary & controls -->
+      <aside class="card summary">
+        <div class="summary-row">
+          <div class="summary-card">
+            <div class="label">Total Income</div>
+            <div id="totalIncome" class="value">₹0.00</div>
+          </div>
+
+          <div class="summary-card">
+            <div class="label">Total Expenses</div>
+            <div id="totalExpenses" class="value">₹0.00</div>
+          </div>
+
+          <div class="summary-card">
+            <div class="label">Net Income</div>
+            <div id="netIncome" class="value">₹0.00</div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <label>Filter by category
+            <select id="filterCategory">
+              <option value="all">All</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="import-export">
+          <button id="exportBtn" class="btn">Export JSON</button>
+          <label class="upload btn muted">
+            Import JSON
+            <input id="importInput" type="file" accept="application/json" />
+          </label>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Transactions list -->
+    <section class="card list-card">
+      <h2>Transactions</h2>
+      <div id="txnList" class="txn-list"></div>
+    </section>
+
+    <footer class="footer">
+      <small>info@unifiedmentor.com • unifiedmentor.com</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

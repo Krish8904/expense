@@ -1,0 +1,303 @@
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #bfa046;
+  --danger: #ef4444;
+  --green: #10b981;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+  font-family: "Poppins", system-ui, Arial, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #fbfbfd, #f0f4f8);
+  display: flex;
+  justify-content: center;
+  padding: 28px;
+  color: #0f1724;
+}
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 14px
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--accent)
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted)
+}
+
+/* Top area */
+.top.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Form */
+.form h2 {
+  margin-top: 0
+}
+
+.row {
+  display: flex;
+  gap: 10px
+}
+
+.form label {
+  display: block;
+  font-size: 0.95rem;
+  color: #374151;
+  margin-bottom: 8px
+}
+
+.form input[type="text"],
+.form input[type="number"],
+.form input[type="date"],
+.form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: transparent;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), #d6b25c);
+  color: #07121a;
+  border: none;
+  font-weight: 600
+}
+
+.btn.muted {
+  background: #f3f4f6;
+  color: #374151;
+  border: none
+}
+
+.error {
+  color: var(--danger);
+  margin-top: 8px;
+  font-size: 0.95rem
+}
+
+/* Summary cards */
+.summary-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap
+}
+
+.summary-card {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fffaf0;
+  border-left: 6px solid var(--accent)
+}
+
+.summary-card .label {
+  color: var(--muted);
+  font-size: 0.9rem
+}
+
+.summary-card .value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 6px
+}
+
+/* Filter, chart */
+.filter-row {
+  margin-bottom: 10px
+}
+
+.chart-wrap {
+  height: 200px;
+  margin-bottom: 10px
+}
+
+/* Transactions list */
+.list-card h2 {
+  margin-top: 0
+}
+
+.txn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px
+}
+
+.txn {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #f1f3f6;
+}
+
+.txn .left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1
+}
+
+.badge {
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #fff
+}
+
+.cat-Food {
+  background: #ef4444
+}
+
+.cat-Transport {
+  background: #f97316
+}
+
+.cat-Shopping {
+  background: #6366f1
+}
+
+.cat-Rent {
+  background: #0ea5a4
+}
+
+.cat-Utilities {
+  background: #f59e0b
+}
+
+.cat-Entertainment {
+  background: #a78bfa
+}
+
+.cat-Health {
+  background: #fb7185
+}
+
+.cat-Education {
+  background: #06b6d4
+}
+
+.cat-Salary {
+  background: #10b981
+}
+
+.cat-Business {
+  background: #84cc16
+}
+
+.cat-Investment {
+  background: #06b6d4
+}
+
+.cat-OtherIncome {
+  background: #94a3b8
+}
+
+.cat-Other {
+  background: #6b7280
+}
+
+.txn .meta {
+  color: var(--muted);
+  font-size: 0.9rem
+}
+
+.txn .desc {
+  font-weight: 600
+}
+
+.txn .right {
+  text-align: right;
+  min-width: 140px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end
+}
+
+.txn .amount {
+  font-weight: 700;
+  font-size: 1rem
+}
+
+.small-btn {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  border: none;
+  cursor: pointer
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .top.grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .summary-card {
+    flex: 1 1 48%
+  }
+}
